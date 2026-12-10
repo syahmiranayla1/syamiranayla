@@ -169,6 +169,8 @@
       border: 3px solid #fff;
       box-shadow: 0 4px 0 #c2185b;
       transition: transform 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+      cursor: pointer;
     }
     .tombol.dua { background: linear-gradient(135deg, #ab7bff, #7e57c2); box-shadow: 0 4px 0 #4527a0; }
     .tombol:hover { transform: translateY(-3px) rotate(-2deg); box-shadow: 0 7px 0 #c2185b; }
@@ -217,7 +219,7 @@
       height: 100%;
       border: 0;
     }
-    .tugas.dashboard .file-baris { max-width: 320px; }
+    .tugas.dashboard .file-baris { max-width: 520px; }
 
     /* ====== KARTU INFO LEBAR ====== */
     .lebar {
@@ -370,10 +372,6 @@
     </div>
   </div>
 
-  <!--
-    CARA GANTI LINK:
-    Ganti setiap href="GANTI-LINK-..." dengan link asli Anda (gunakan https://).
-  -->
   <div class="grid">
 
     <!-- 1. FORMULIR -->
@@ -389,6 +387,10 @@
       <div class="file-baris">
         <a class="tombol" href="https://forms.gle/LCz7BwiJLDnJhzz49" target="_blank" rel="noopener noreferrer">📝 Isi Form</a>
         <a class="tombol dua" href="GANTI-LINK-FORM-AKTIVITAS" target="_blank" rel="noopener noreferrer">📅 Form Aktivitas</a>
+      </div>
+      <div class="file-baris">
+        <a class="tombol" href="https://docs.google.com/spreadsheets/d/1wJ4NFDCBBvDG6ENIpRJ219xOKyP7IrkvGDBVGH8SJPE/edit?usp=sharing" target="_blank" rel="noopener noreferrer">📊 Sheet Inventaris</a>
+        <a class="tombol dua" href="https://datastudio.google.com/reporting/a7472fc0-2fc3-4905-a1f9-adfa150fe925" target="_blank" rel="noopener noreferrer">📈 Looker Inventaris</a>
       </div>
       <label class="centang"><input type="checkbox"> Selesai</label>
       <span class="stempel">✅</span>
@@ -406,37 +408,18 @@
       <p class="deskripsi">Hasil jawaban form tersimpan otomatis di spreadsheet. Pastikan nama kolom tidak ada yang kembar.</p>
       <span class="deadline">⏰ 22 November 2026</span>
       <div class="file-baris">
-        <a class="tombol" href="https://docs.google.com/forms/d/e/1FAIpQLScodf4QPIqbmJ3ryQ171d4Zs8CPDbjf1SgR4fTVW9u3HmlQVg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">📊 Inventaris</a>
-        <a class="tombol dua" href="GANTI-LINK-SHEET-AKTIVITAS" target="_blank" rel="noopener noreferrer">📊 Aktivitas</a>
+        <a class="tombol" href="https://docs.google.com/forms/d/e/1FAIpQLScodf4QPIqbmJ3ryQ171d4Zs8CPDbjf1SgR4fTVW9u3HmlQVg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">📝 Form Kepuasan</a>
+        <a class="tombol dua" href="https://docs.google.com/spreadsheets/d/1TylDwn-m5fvYpe42ieIJwnmrSrQ4RzkmNxNo18EFRsY/edit?usp=sharing" target="_blank" rel="noopener noreferrer">📊 Sheet Kepuasan</a>
       </div>
       <label class="centang"><input type="checkbox"> Selesai</label>
       <span class="stempel">✅</span>
     </div>
 
-    <!-- 3. LAPORAN -->
-    <div class="tugas c3">
-      <span class="pin">📌</span>
-      <div class="atas">
-        <span class="nomor">Langkah 3</span>
-        <span class="status belum">Belum dikerjakan</span>
-      </div>
-      <h3>Laporan Data Studio</h3>
-      <p class="mapel">Looker / Data Studio</p>
-      <p class="deskripsi">Dashboard ringkasan: jumlah barang, kondisi barang, kategori, nilai aset dan aktivitas kelompok.</p>
-      <span class="deadline">⏰ 22 November 2026</span>
-      <div class="file-baris">
-        <a class="tombol" href="GANTI-LINK-LAPORAN" target="_blank" rel="noopener noreferrer">📈 Lihat Laporan</a>
-        <a class="tombol dua" href="GANTI-LINK-LAPORAN-AKTIVITAS" target="_blank" rel="noopener noreferrer">📈 Aktivitas</a>
-      </div>
-      <label class="centang"><input type="checkbox"> Selesai</label>
-      <span class="stempel">✅</span>
-    </div>
-
-    <!-- 4. DASHBOARD UTAMA LOOKER STUDIO -->
+    <!-- 3. DASHBOARD UTAMA LOOKER STUDIO -->
     <div class="tugas c4 dashboard">
       <span class="pin">📍</span>
       <div class="atas">
-        <span class="nomor">Langkah 4</span>
+        <span class="nomor">Langkah 3</span>
         <span class="status belum">Belum dikerjakan</span>
       </div>
       <h3>Dashboard Utama</h3>
@@ -444,15 +427,17 @@
       <p class="deskripsi">Visualisasi data yang masuk dari Google Form di atas, tampil otomatis dan selalu mengikuti jawaban terbaru.</p>
       <div class="dash-bingkai">
         <iframe
+          id="dashFrame"
           title="Dashboard utama Looker Studio"
-          src="GANTI-LINK-EMBED-LOOKER-STUDIO"
+          src="https://lookerstudio.google.com/embed/reporting/a7472fc0-2fc3-4905-a1f9-adfa150fe925"
           allowfullscreen
           loading="lazy"
           sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
         </iframe>
       </div>
       <div class="file-baris">
-        <a class="tombol" href="GANTI-LINK-LAPORAN" target="_blank" rel="noopener noreferrer">📈 Buka di Looker Studio</a>
+        <a class="tombol" id="bukaLookerUtama" href="https://datastudio.google.com/reporting/a7472fc0-2fc3-4905-a1f9-adfa150fe925" target="_blank" rel="noopener noreferrer">📈 Buka di Looker Studio</a>
+        <button type="button" class="tombol dua" id="gantiDash">🔄 Lihat Looker Kepuasan</button>
       </div>
       <label class="centang"><input type="checkbox"> Selesai</label>
       <span class="stempel">✅</span>
@@ -468,7 +453,7 @@
       <div class="inv-alat">
         <input type="search" id="cariInv" placeholder="🔍 Cari barang, kategori, lokasi...">
         <button type="button" id="muatInv">🔄 Muat ulang</button>
-        <a id="bukaSheet" href="GANTI-LINK-SHEET-INVENTARIS" target="_blank" rel="noopener noreferrer">📊 Buka Sheet</a>
+        <a id="bukaSheet" href="https://docs.google.com/spreadsheets/d/1wJ4NFDCBBvDG6ENIpRJ219xOKyP7IrkvGDBVGH8SJPE/edit?usp=sharing" target="_blank" rel="noopener noreferrer">📊 Buka Sheet</a>
       </div>
 
       <div class="inv-ringkas" id="ringkasInv"></div>
@@ -527,7 +512,42 @@
 
     perbarui();
 
-    var ID_SHEET = 'GANTI-ID-SHEET';
+    // Switcher Looker Studio Utama (Inventaris <-> Kepuasan) + Auto-Update
+    var DASH_URLS = {
+      inventaris: {
+        embed: 'https://lookerstudio.google.com/embed/reporting/a7472fc0-2fc3-4905-a1f9-adfa150fe925',
+        open: 'https://datastudio.google.com/reporting/a7472fc0-2fc3-4905-a1f9-adfa150fe925',
+        btn: '🔄 Lihat Looker Kepuasan'
+      },
+      kepuasan: {
+        embed: 'https://lookerstudio.google.com/embed/reporting/62003a8d-7063-4ff0-a070-3f4957dbce5c',
+        open: 'https://datastudio.google.com/reporting/62003a8d-7063-4ff0-a070-3f4957dbce5c',
+        btn: '🔄 Lihat Looker Inventaris'
+      }
+    };
+
+    function bindLookerCard(frameId, openId, btnId) {
+      var mode = 'inventaris';
+      var frame = document.getElementById(frameId);
+      var openBtn = document.getElementById(openId);
+      var switchBtn = document.getElementById(btnId);
+      if (!frame || !openBtn || !switchBtn) return;
+
+      switchBtn.addEventListener('click', function () {
+        mode = (mode === 'inventaris') ? 'kepuasan' : 'inventaris';
+        var cfg = DASH_URLS[mode];
+        frame.src = cfg.embed;
+        openBtn.href = cfg.open;
+        switchBtn.textContent = cfg.btn;
+      });
+      setInterval(function () {
+        frame.src = DASH_URLS[mode].embed;
+      }, 300000);
+    }
+
+    bindLookerCard('dashFrame', 'bukaLookerUtama', 'gantiDash');
+
+    var ID_SHEET = '1wJ4NFDCBBvDG6ENIpRJ219xOKyP7IrkvGDBVGH8SJPE';
     var NAMA_TAB = 'Jawaban Formulir 1';
     var KOLOM = [
       'Kode barang', 'Nama barang', 'Kategori barang', 'Jumlah barang', 'Satuan',
@@ -598,48 +618,109 @@
         (idxJumlah > -1 ? '<span>🔢 Total jumlah: ' + total + '</span>' : '');
     }
 
+    function prosesData(raw) {
+      var data = raw.filter(function (b) { return b.join('').trim() !== ''; });
+      if (!data.length) throw new Error('kosong');
+      var judul = data[0].map(function (j) { return String(j || '').trim(); });
+
+      kolomTampil = [];
+      KOLOM.forEach(function (nama) {
+        var i = judul.findIndex(function (j) { return j.toLowerCase() === nama.toLowerCase(); });
+        if (i > -1) kolomTampil.push({ judul: judul[i], idx: i });
+      });
+      if (!kolomTampil.length) {
+        judul.forEach(function (j, i) {
+          if (j && !/timestamp|cap waktu/i.test(j)) kolomTampil.push({ judul: j, idx: i });
+        });
+      }
+
+      tabel.querySelector('thead').innerHTML = '<tr>' +
+        kolomTampil.map(function (k) { return '<th>' + aman(k.judul) + '</th>'; }).join('') + '</tr>';
+      semuaBaris = data.slice(1).map(function (b) {
+        return kolomTampil.map(function (k) { return b[k.idx] || ''; });
+      });
+      tampilkan();
+    }
+
+    function muatViaJsonp(tabName) {
+      return new Promise(function (resolve, reject) {
+        var cb = '__invCb_' + Date.now() + '_' + Math.floor(Math.random() * 9999);
+        var s = document.createElement('script');
+        var selesai = false;
+        var timer = setTimeout(function () {
+          if (selesai) return;
+          selesai = true;
+          bersih();
+          reject(new Error('timeout'));
+        }, 8000);
+        function bersih() {
+          clearTimeout(timer);
+          try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+          if (s.parentNode) s.parentNode.removeChild(s);
+        }
+        window[cb] = function (res) {
+          if (selesai) return;
+          selesai = true;
+          bersih();
+          if (!res || res.status === 'error' || !res.table) {
+            reject(new Error('gagal'));
+            return;
+          }
+          var cols = res.table.cols.map(function (c) { return String(c.label || c.id || '').trim(); });
+          var rows = (res.table.rows || []).map(function (r) {
+            return cols.map(function (_, i) {
+              var cell = (r.c || [])[i];
+              if (!cell) return '';
+              return String(cell.f != null ? cell.f : (cell.v != null ? cell.v : ''));
+            });
+          });
+          var cumaHurufKolom = cols.every(function (c) { return !c || /^[A-Z]{1,2}$/.test(c); });
+          var gabungan = (cumaHurufKolom && rows.length) ? rows : [cols].concat(rows);
+          resolve(gabungan);
+        };
+        s.onerror = function () {
+          if (selesai) return;
+          selesai = true;
+          bersih();
+          reject(new Error('error'));
+        };
+        var qs = 'tqx=out:json;responseHandler:' + cb;
+        if (tabName) qs += '&sheet=' + encodeURIComponent(tabName);
+        s.src = 'https://docs.google.com/spreadsheets/d/' + ID_SHEET + '/gviz/tq?' + qs + '&_=' + Date.now();
+        document.head.appendChild(s);
+      });
+    }
+
     function muatInventaris() {
       var tbody = tabel.querySelector('tbody');
       if (ID_SHEET.indexOf('GANTI') === 0) {
         tbody.innerHTML = '<tr><td>Isi dulu ID_SHEET di bagian script halaman ini 🛠️</td></tr>';
         return;
       }
-      tbody.innerHTML = '<tr><td>Memuat data... ⏳</td></tr>';
+      if (!semuaBaris.length) tbody.innerHTML = '<tr><td>Memuat data... ⏳</td></tr>';
       var url = 'https://docs.google.com/spreadsheets/d/' + ID_SHEET +
         '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent(NAMA_TAB) + '&_=' + Date.now();
 
       fetch(url)
         .then(function (r) { if (!r.ok) throw new Error('gagal'); return r.text(); })
         .then(function (teks) {
-          var data = urai(teks).filter(function (b) { return b.join('').trim() !== ''; });
-          if (!data.length) throw new Error('kosong');
-          var judul = data[0].map(function (j) { return j.trim(); });
-
-          kolomTampil = [];
-          KOLOM.forEach(function (nama) {
-            var i = judul.findIndex(function (j) { return j.toLowerCase() === nama.toLowerCase(); });
-            if (i > -1) kolomTampil.push({ judul: judul[i], idx: i });
-          });
-          if (!kolomTampil.length) {
-            judul.forEach(function (j, i) {
-              if (j && !/timestamp|cap waktu/i.test(j)) kolomTampil.push({ judul: j, idx: i });
-            });
-          }
-
-          tabel.querySelector('thead').innerHTML = '<tr>' +
-            kolomTampil.map(function (k) { return '<th>' + aman(k.judul) + '</th>'; }).join('') + '</tr>';
-          semuaBaris = data.slice(1).map(function (b) {
-            return kolomTampil.map(function (k) { return b[k.idx] || ''; });
-          });
-          tampilkan();
+          if (teks.trim().charAt(0) === '<') throw new Error('html');
+          prosesData(urai(teks));
         })
         .catch(function () {
-          tbody.innerHTML = '<tr><td>Data belum bisa dimuat 😢 Pastikan sheet dibagikan "Siapa saja yang memiliki link" (Viewer) dan NAMA_TAB sudah benar.</td></tr>';
+          return muatViaJsonp(NAMA_TAB)
+            .catch(function () { return muatViaJsonp(''); })
+            .then(function (data) { prosesData(data); });
+        })
+        .catch(function () {
+          tbody.innerHTML = '<tr><td>Data belum bisa dimuat 😢 Pastikan tombol Bagikan (Share) di Google Sheet sudah disetel ke "Siapa saja yang memiliki link" (Viewer).</td></tr>';
         });
     }
 
     cari.addEventListener('input', tampilkan);
     document.getElementById('muatInv').addEventListener('click', muatInventaris);
+    window.addEventListener('focus', muatInventaris);
+    setInterval(muatInventaris, 30000);
     muatInventaris();
   </script>
 
